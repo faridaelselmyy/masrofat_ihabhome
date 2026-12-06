@@ -54,7 +54,7 @@ canvas{width:100%;height:190px}.foot{font-size:11px;color:var(--muted);text-alig
  <form id="txForm"><div class="formgrid">
  <label>نوع الحركة<select id="txType"><option value="expense">مصروف</option><option value="income">دخل</option></select></label>
  <label>المبلغ بالجنيه<input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 250"></label>
- <label>التصنيف<select id="txCategory"><option>خضار وفاكهه</option><option>كارفور</option><option>بقالة</option><option>سوبر ماركت</option><option>لحوم</option><option>وفاء</option><option>مصروف فريدة</option><option>مصروف ياسمين</option><option>يوم الجمعة</option><option>مواصلات</option><option>فواتير</option><option>صحة</option><option>ترفيه</option><option>اخري</option><option>راتب</option></select></label>
+ <label>التصنيف<select id="txCategory"><option>أكل وشرب</option><option>مواصلات</option><option>فواتير</option><option>إيجار</option><option>صحة</option><option>تعليم</option><option>تسوق</option><option>ترفيه</option><option>راتب</option><option>عمل إضافي</option><option>أخرى</option></select></label>
  <label>التاريخ<input id="txDate" type="date" required></label>
  <label class="wide">ملاحظة (اختياري)<input id="txNote" maxlength="100" placeholder="تفاصيل الحركة"></label>
  </div><div class="actions"><button type="submit">حفظ الحركة</button></div></form></div>
@@ -62,7 +62,7 @@ canvas{width:100%;height:190px}.foot{font-size:11px;color:var(--muted);text-alig
 </section>
 <section id="budget">
  <h2 class="section-title">الميزانية الشهرية</h2><div class="card"><form id="budgetForm"><label>إجمالي الميزانية بالجنيه<input id="budgetInput" type="number" min="0" step="0.01" placeholder="مثال: 10000"></label><button>حفظ الميزانية</button></form><p class="muted">تظهر رسالة تنبيه عند الوصول إلى ٨٠٪ من الميزانية أو تجاوزها.</p></div>
- <h2 class="section-title">حدود التصنيفات (اختياري)</h2><div class="card"><form id="catBudgetForm"><label>التصنيف<select id="limitCategory"><option>خضار وفاكهه</option><option>كارفور</option><option>بقالة</option><option>سوبر ماركت</option><option>لحوم</option><option>وفاء</option><option>مصروف فريدة</option><option>مصروف ياسمين</option><option>يوم الجمعة</option><option>مواصلات</option><option>فواتير</option><option>صحة</option><option>ترفيه</option><option>اخري</option><option>راتب</option></select></label><label>الحد الشهري بالجنيه<input id="limitAmount" type="number" min="0" step="0.01" required></label><button>حفظ حد التصنيف</button></form><div id="categoryLimits" class="list" style="margin-top:12px"></div></div>
+ <h2 class="section-title">حدود التصنيفات (اختياري)</h2><div class="card"><form id="catBudgetForm"><label>التصنيف<select id="limitCategory"><option>أكل وشرب</option><option>مواصلات</option><option>فواتير</option><option>إيجار</option><option>صحة</option><option>تعليم</option><option>تسوق</option><option>ترفيه</option><option>أخرى</option></select></label><label>الحد الشهري بالجنيه<input id="limitAmount" type="number" min="0" step="0.01" required></label><button>حفظ حد التصنيف</button></form><div id="categoryLimits" class="list" style="margin-top:12px"></div></div>
 </section>
 <section id="debts">
  <h2 class="section-title">إضافة دين أو قسط</h2><div class="card"><form id="debtForm"><div class="formgrid">
