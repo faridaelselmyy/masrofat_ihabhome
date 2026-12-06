@@ -5,117 +5,411 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14532d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مصروفاتي">
-<link rel="manifest" href="manifest.json">
 <title>مصروفاتي</title>
 <style>
 :root{--green:#166534;--green2:#15803d;--bg:#f3f6f3;--card:#fff;--ink:#17251b;--muted:#647067;--red:#b91c1c;--line:#e5ebe6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
 header{background:linear-gradient(135deg,#14532d,#15803d);color:white;padding:22px 18px 28px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:23px}.month{font-size:13px;opacity:.9}
-main{max-width:760px;margin:auto;padding:0 14px 36px}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-17px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{margin:0;font-size:23px}
+.month{font-size:13px;opacity:.9}
+main{max-width:760px;margin:auto;padding:0 14px 36px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-17px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #153d1c0b}
-.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:22px;margin-top:7px}.green{color:var(--green2)}.red{color:var(--red)}
-.tabs{display:flex;gap:7px;overflow:auto;padding:17px 0 10px}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;white-space:nowrap;color:var(--ink);font-weight:600}.tab.active{background:var(--green);color:white;border-color:var(--green)}
-section{display:none}section.active{display:block}.section-title{font-size:17px;margin:14px 2px 10px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}
-button,.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary,button.secondary{background:#e8f2e9;color:var(--green)}button.danger{background:#fee2e2;color:#991b1b}
+.metric small{color:var(--muted);font-size:12px}
+.metric strong{display:block;font-size:22px;margin-top:7px}
+.green{color:var(--green2)}.red{color:var(--red)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:17px 0 10px}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;white-space:nowrap;color:var(--ink);font-weight:600}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+section{display:none}section.active{display:block}
+.section-title{font-size:17px;margin:14px 2px 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted);font-size:12px}
+button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#e8f2e9;color:var(--green)}
+button.danger{background:#fee2e2;color:#991b1b}
 input,select{width:100%;border:1px solid #d8e1da;border-radius:11px;padding:12px;background:white;font:inherit;margin-top:6px;color:var(--ink)}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf5ee;color:var(--green)}.bar{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:#22a052;border-radius:20px}
-.notice{padding:11px;border-radius:12px;background:#fff7e6;color:#854d0e;font-size:13px;margin:10px 0}.empty{text-align:center;color:var(--muted);padding:22px 5px;font-size:13px}
-canvas{width:100%;height:190px}.foot{font-size:11px;color:var(--muted);text-align:center;padding:20px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.bar{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;background:#22a052;border-radius:20px}
+.notice{padding:11px;border-radius:12px;background:#fff7e6;color:#854d0e;font-size:13px;margin:10px 0}
+.empty{text-align:center;color:var(--muted);padding:22px 5px;font-size:13px}
+canvas{width:100%;height:190px}
+.foot{font-size:11px;color:var(--muted);text-align:center;padding:20px}
 @media(min-width:600px){.summary{grid-template-columns:repeat(4,1fr)}}
 @media print{header,.tabs,.no-print,button{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}section{display:block!important}}
 </style>
 </head>
 <body>
-<header><div class="top"><h1>مصروفاتي 💚</h1><div class="month" id="monthLabel"></div></div><p style="margin:12px 0 0;opacity:.9;font-size:13px">تابع فلوسك، وخلي ميزانيتك تحت السيطرة</p></header>
+
+<header>
+<div class="top">
+<h1>مصروفاتي 💚</h1>
+<div class="month" id="monthLabel"></div>
+</div>
+<p style="margin:12px 0 0;opacity:.9;font-size:13px">تابع فلوسك، وخلي ميزانيتك تحت السيطرة</p>
+</header>
+
 <main>
 <div class="summary">
- <div class="card metric"><small>إجمالي الدخل</small><strong class="green" id="incomeTotal">٠ ج.م</strong></div>
- <div class="card metric"><small>إجمالي المصروفات</small><strong class="red" id="expenseTotal">٠ ج.م</strong></div>
- <div class="card metric"><small>المتبقي</small><strong id="balanceTotal">٠ ج.م</strong></div>
- <div class="card metric"><small>الميزانية الشهرية</small><strong id="budgetTotal">غير محددة</strong></div>
+<div class="card metric"><small>إجمالي الدخل</small><strong class="green" id="incomeTotal">٠ ج.م</strong></div>
+<div class="card metric"><small>إجمالي المصروفات</small><strong class="red" id="expenseTotal">٠ ج.م</strong></div>
+<div class="card metric"><small>المتبقي</small><strong id="balanceTotal">٠ ج.م</strong></div>
+<div class="card metric"><small>الميزانية الشهرية</small><strong id="budgetTotal">غير محددة</strong></div>
 </div>
+
 <nav class="tabs no-print">
-<button class="tab active" data-tab="home">الرئيسية</button><button class="tab" data-tab="transactions">الحركات</button><button class="tab" data-tab="budget">الميزانية</button><button class="tab" data-tab="debts">الديون والأقساط</button><button class="tab" data-tab="reports">التقارير</button>
+<button class="tab active" data-tab="home">الرئيسية</button>
+<button class="tab" data-tab="transactions">الحركات</button>
+<button class="tab" data-tab="budget">الميزانية</button>
+<button class="tab" data-tab="debts">الديون والأقساط</button>
+<button class="tab" data-tab="reports">التقارير</button>
 </nav>
+
 <section id="home" class="active">
- <h2 class="section-title">ملخص الشهر</h2><div class="card"><div class="row"><b>المصروفات حسب التصنيف</b><span class="muted" id="monthSpend"></span></div><div id="categorySummary" class="list"></div></div>
- <h2 class="section-title">آخر الحركات</h2><div class="card"><div id="recentList" class="list"></div></div>
- <div id="budgetAlert"></div>
- <div class="actions no-print"><button onclick="showTab('transactions')">＋ إضافة حركة</button><button class="secondary" onclick="showTab('debts')">إضافة دين أو قسط</button></div>
+<h2 class="section-title">ملخص الشهر</h2>
+<div class="card">
+<div class="row"><b>المصروفات حسب التصنيف</b><span class="muted" id="monthSpend"></span></div>
+<div id="categorySummary" class="list"></div>
+</div>
+<h2 class="section-title">آخر الحركات</h2>
+<div class="card"><div id="recentList" class="list"></div></div>
+<div id="budgetAlert"></div>
+<div class="actions no-print">
+<button onclick="showTab('transactions')">＋ إضافة حركة</button>
+<button class="secondary" onclick="showTab('debts')">إضافة دين أو قسط</button>
+</div>
 </section>
+
 <section id="transactions">
- <h2 class="section-title">إضافة دخل أو مصروف</h2><div class="card">
- <form id="txForm"><div class="formgrid">
- <label>نوع الحركة<select id="txType"><option value="expense">مصروف</option><option value="income">دخل</option></select></label>
- <label>المبلغ بالجنيه<input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 250"></label>
- <label>التصنيف<select id="txCategory"><option>أكل وشرب</option><option>مواصلات</option><option>فواتير</option><option>إيجار</option><option>صحة</option><option>تعليم</option><option>تسوق</option><option>ترفيه</option><option>راتب</option><option>عمل إضافي</option><option>أخرى</option></select></label>
- <label>التاريخ<input id="txDate" type="date" required></label>
- <label class="wide">ملاحظة (اختياري)<input id="txNote" maxlength="100" placeholder="تفاصيل الحركة"></label>
- </div><div class="actions"><button type="submit">حفظ الحركة</button></div></form></div>
- <h2 class="section-title">كل الحركات</h2><div class="card"><div id="allTransactions" class="list"></div></div>
+<h2 class="section-title">إضافة دخل أو مصروف</h2>
+<div class="card">
+<form id="txForm">
+<div class="formgrid">
+<label>نوع الحركة
+<select id="txType">
+<option value="expense">مصروف</option>
+<option value="income">دخل</option>
+</select>
+</label>
+<label>المبلغ بالجنيه
+<input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 250">
+</label>
+<label>التصنيف
+<select id="txCategory">
+<option>خضار وفاكهه</option>
+<option>كارفور</option>
+<option>بقالة</option>
+<option>سوبر ماركت</option>
+<option>لحوم</option>
+<option>وفاء</option>
+<option>مصروف فريدة</option>
+<option>مصروف ياسمين</option>
+<option>يوم الجمعة</option>
+<option>مواصلات</option>
+<option>فواتير</option>
+<option>صحة</option>
+<option>ترفيه</option>
+<option>اخري</option>
+<option>راتب</option>
+</select>
+</label>
+<label>التاريخ<input id="txDate" type="date" required></label>
+<label class="wide">ملاحظة (اختياري)
+<input id="txNote" maxlength="100" placeholder="تفاصيل الحركة">
+</label>
+</div>
+<div class="actions"><button type="submit">حفظ الحركة</button></div>
+</form>
+</div>
+<h2 class="section-title">كل الحركات</h2>
+<div class="card"><div id="allTransactions" class="list"></div></div>
 </section>
+
 <section id="budget">
- <h2 class="section-title">الميزانية الشهرية</h2><div class="card"><form id="budgetForm"><label>إجمالي الميزانية بالجنيه<input id="budgetInput" type="number" min="0" step="0.01" placeholder="مثال: 10000"></label><button>حفظ الميزانية</button></form><p class="muted">تظهر رسالة تنبيه عند الوصول إلى ٨٠٪ من الميزانية أو تجاوزها.</p></div>
- <h2 class="section-title">حدود التصنيفات (اختياري)</h2><div class="card"><form id="catBudgetForm"><label>التصنيف<select id="limitCategory"><option>أكل وشرب</option><option>مواصلات</option><option>فواتير</option><option>إيجار</option><option>صحة</option><option>تعليم</option><option>تسوق</option><option>ترفيه</option><option>أخرى</option></select></label><label>الحد الشهري بالجنيه<input id="limitAmount" type="number" min="0" step="0.01" required></label><button>حفظ حد التصنيف</button></form><div id="categoryLimits" class="list" style="margin-top:12px"></div></div>
+<h2 class="section-title">الميزانية الشهرية</h2>
+<div class="card">
+<form id="budgetForm">
+<label>إجمالي الميزانية بالجنيه
+<input id="budgetInput" type="number" min="0" step="0.01" placeholder="مثال: 10000">
+</label>
+<button>حفظ الميزانية</button>
+</form>
+<p class="muted">تظهر رسالة تنبيه عند الوصول إلى ٨٠٪ من الميزانية أو تجاوزها.</p>
+</div>
+
+<h2 class="section-title">حدود التصنيفات (اختياري)</h2>
+<div class="card">
+<form id="catBudgetForm">
+<label>التصنيف
+<select id="limitCategory">
+<option>خضار وفاكهه</option>
+<option>كارفور</option>
+<option>بقالة</option>
+<option>سوبر ماركت</option>
+<option>لحوم</option>
+<option>وفاء</option>
+<option>مصروف فريدة</option>
+<option>مصروف ياسمين</option>
+<option>يوم الجمعة</option>
+<option>مواصلات</option>
+<option>فواتير</option>
+<option>صحة</option>
+<option>ترفيه</option>
+<option>اخري</option>
+</select>
+</label>
+<label>الحد الشهري بالجنيه
+<input id="limitAmount" type="number" min="0" step="0.01" required>
+</label>
+<button>حفظ حد التصنيف</button>
+</form>
+<div id="categoryLimits" class="list" style="margin-top:12px"></div>
+</div>
 </section>
+
 <section id="debts">
- <h2 class="section-title">إضافة دين أو قسط</h2><div class="card"><form id="debtForm"><div class="formgrid">
- <label>النوع<select id="debtType"><option value="owed">مبلغ عليّ</option><option value="lent">مبلغ ليا عند حد</option></select></label>
- <label>الاسم<input id="debtName" required placeholder="اسم الشخص أو الجهة"></label>
- <label>إجمالي المبلغ<input id="debtAmount" type="number" min="0.01" step="0.01" required></label>
- <label>المتبقي<input id="debtRemaining" type="number" min="0" step="0.01" required></label>
- <label>موعد الاستحقاق<input id="debtDue" type="date"></label>
- <label>ملاحظة<input id="debtNote" placeholder="تفاصيل القسط"></label>
- </div><div class="actions"><button>حفظ</button></div></form></div>
- <h2 class="section-title">الديون والأقساط</h2><div class="card"><div id="debtList" class="list"></div></div>
+<h2 class="section-title">إضافة دين أو قسط</h2>
+<div class="card">
+<form id="debtForm">
+<div class="formgrid">
+<label>النوع
+<select id="debtType">
+<option value="owed">مبلغ عليّ</option>
+<option value="lent">مبلغ ليا عند حد</option>
+</select>
+</label>
+<label>الاسم<input id="debtName" required placeholder="اسم الشخص أو الجهة"></label>
+<label>إجمالي المبلغ<input id="debtAmount" type="number" min="0.01" step="0.01" required></label>
+<label>المتبقي<input id="debtRemaining" type="number" min="0" step="0.01" required></label>
+<label>موعد الاستحقاق<input id="debtDue" type="date"></label>
+<label>ملاحظة<input id="debtNote" placeholder="تفاصيل القسط"></label>
+</div>
+<div class="actions"><button>حفظ</button></div>
+</form>
+</div>
+<h2 class="section-title">الديون والأقساط</h2>
+<div class="card"><div id="debtList" class="list"></div></div>
 </section>
+
 <section id="reports">
- <h2 class="section-title">التقرير الشهري</h2><div class="card"><div class="row"><b>الدخل والمصروفات</b><span class="muted" id="reportMonth"></span></div><canvas id="reportChart" width="650" height="220"></canvas><div id="reportText"></div></div>
- <div class="actions no-print"><button onclick="exportCSV()">تصدير Excel (CSV)</button><button class="secondary" onclick="window.print()">حفظ التقرير PDF</button></div>
- <p class="muted">لإنشاء PDF على الآيفون: اضغط «حفظ التقرير PDF»، ثم اختر مشاركة ← حفظ في الملفات أو الطباعة.</p>
+<h2 class="section-title">التقرير الشهري</h2>
+<div class="card">
+<div class="row"><b>الدخل والمصروفات</b><span class="muted" id="reportMonth"></span></div>
+<canvas id="reportChart" width="650" height="220"></canvas>
+<div id="reportText"></div>
+</div>
+<div class="actions no-print">
+<button onclick="exportCSV()">تصدير Excel (CSV)</button>
+<button class="secondary" onclick="window.print()">حفظ التقرير PDF</button>
+</div>
+<p class="muted">لإنشاء PDF على الآيفون: اضغط حفظ التقرير PDF، ثم اختر مشاركة ← حفظ في الملفات أو الطباعة.</p>
 </section>
+
 <div class="foot">مصروفاتي • بياناتك محفوظة محلياً على هذا الجهاز</div>
 </main>
+
 <script>
-const $=id=>document.getElementById(id), key='masroofaty_v1';
+const $=id=>document.getElementById(id),key='masroofaty_v1';
 let db=JSON.parse(localStorage.getItem(key)||'{"transactions":[],"debts":[],"budget":0,"limits":{}}');
 const money=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
-const today=()=>new Date().toISOString().slice(0,10), monthKey=()=>today().slice(0,7);
-$('txDate').value=today(); $('monthLabel').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+const today=()=>new Date().toISOString().slice(0,10);
+const monthKey=()=>today().slice(0,7);
+
+$('txDate').value=today();
+$('monthLabel').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+
 function save(){localStorage.setItem(key,JSON.stringify(db));render()}
-function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='reports')drawChart()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function current(){return db.transactions.filter(t=>t.date.slice(0,7)===monthKey())}
-function totals(){let a=current(),inc=a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);return{inc,exp,bal:inc-exp}}
-function render(){
- let {inc,exp,bal}=totals();$('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);$('balanceTotal').textContent=money(bal);$('balanceTotal').className=bal<0?'red':'green';$('budgetTotal').textContent=db.budget?money(db.budget):'غير محددة';$('monthSpend').textContent=money(exp);
- let cats={};current().filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
- $('categorySummary').innerHTML=Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div><div class="row"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${exp?Math.min(100,v/exp*100):0}%"></span></div></div>`).join(''):'<div class="empty">لسه مفيش مصروفات مسجلة الشهر ده</div>';
- const sorted=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date));
- $('recentList').innerHTML=txRows(sorted.slice(0,5));$('allTransactions').innerHTML=txRows(sorted);
- let alert='';if(db.budget>0&&exp>=db.budget*.8)alert=`<div class="notice">تنبيه: استخدمت ${Math.round(exp/db.budget*100)}٪ من ميزانيتك الشهرية${exp>db.budget?' — تجاوزت الميزانية!':''}</div>`;$('budgetAlert').innerHTML=alert;
- $('budgetInput').value=db.budget||'';$('categoryLimits').innerHTML=Object.entries(db.limits).map(([c,v])=>`<div class="item"><span>${esc(c)} — ${money(v)}</span><button class="danger" onclick="deleteLimit('${esc(c)}')">حذف</button></div>`).join('')||'<div class="empty">لا توجد حدود تصنيفات</div>';
- $('debtList').innerHTML=db.debts.length?db.debts.map((d,i)=>`<div class="item"><div><b>${esc(d.name)}</b><div class="muted">${d.type==='owed'?'عليّ':'ليا عنده'} • ${d.due||'بدون موعد'}</div><div class="muted">الإجمالي ${money(d.amount)} — المتبقي ${money(d.remaining)}</div></div><div class="actions"><button class="secondary" onclick="payDebt(${i})">سداد</button><button class="danger" onclick="delDebt(${i})">حذف</button></div></div>`).join(''):'<div class="empty">مفيش ديون أو أقساط مسجلة</div>';
- $('reportMonth').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});$('reportText').innerHTML=`<p>الدخل: <b class="green">${money(inc)}</b> — المصروفات: <b class="red">${money(exp)}</b> — الصافي: <b>${money(bal)}</b></p>`;
+
+function showTab(id){
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+if(id==='reports')drawChart();
 }
-function txRows(arr){return arr.length?arr.map(t=>`<div class="item"><div><b>${esc(t.category)}</b><div class="muted">${t.date} ${t.note?'• '+esc(t.note):''}</div></div><div style="text-align:left"><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'} ${money(t.amount)}</b><div><button class="danger" style="padding:5px 9px;font-size:11px" onclick="delTx('${t.id}')">حذف</button></div></div></div>`).join(''):'<div class="empty">لا توجد حركات حتى الآن</div>'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('txForm').onsubmit=e=>{e.preventDefault();let amount=Number($('txAmount').value);if(amount<=0)return;db.transactions.push({id:crypto.randomUUID(),type:$('txType').value,amount,category:$('txCategory').value,date:$('txDate').value,note:$('txNote').value});$('txForm').reset();$('txDate').value=today();save()};
-window.delTx=id=>{if(confirm('حذف الحركة؟')){db.transactions=db.transactions.filter(t=>t.id!==id);save()}};
-$('budgetForm').onsubmit=e=>{e.preventDefault();db.budget=Number($('budgetInput').value)||0;save();alert('تم حفظ الميزانية')};
-$('catBudgetForm').onsubmit=e=>{e.preventDefault();db.limits[$('limitCategory').value]=Number($('limitAmount').value);save();$('limitAmount').value=''};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+function current(){return db.transactions.filter(t=>t.date.slice(0,7)===monthKey())}
+function totals(){
+let a=current();
+let inc=a.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+let exp=a.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+return{inc,exp,bal:inc-exp};
+}
+
+function render(){
+let {inc,exp,bal}=totals();
+$('incomeTotal').textContent=money(inc);
+$('expenseTotal').textContent=money(exp);
+$('balanceTotal').textContent=money(bal);
+$('balanceTotal').className=bal<0?'red':'green';
+$('budgetTotal').textContent=db.budget?money(db.budget):'غير محددة';
+$('monthSpend').textContent=money(exp);
+
+let cats={};
+current().filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+
+$('categorySummary').innerHTML=Object.keys(cats).length?
+Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+`<div><div class="row"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${exp?Math.min(100,v/exp*100):0}%"></span></div></div>`
+).join(''):'<div class="empty">لسه مفيش مصروفات مسجلة الشهر ده</div>';
+
+const sorted=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date));
+$('recentList').innerHTML=txRows(sorted.slice(0,5));
+$('allTransactions').innerHTML=txRows(sorted);
+
+let alert='';
+if(db.budget>0&&exp>=db.budget*.8)
+alert=`<div class="notice">تنبيه: استخدمت ${Math.round(exp/db.budget*100)}٪ من ميزانيتك الشهرية${exp>db.budget?' — تجاوزت الميزانية!':''}</div>`;
+$('budgetAlert').innerHTML=alert;
+
+$('budgetInput').value=db.budget||'';
+$('categoryLimits').innerHTML=Object.entries(db.limits).map(([c,v])=>
+`<div class="item"><span>${esc(c)} — ${money(v)}</span><button class="danger" onclick="deleteLimit('${esc(c)}')">حذف</button></div>`
+).join('')||'<div class="empty">لا توجد حدود تصنيفات</div>';
+
+$('debtList').innerHTML=db.debts.length?db.debts.map((d,i)=>
+`<div class="item"><div><b>${esc(d.name)}</b><div class="muted">${d.type==='owed'?'عليّ':'ليا عنده'} • ${d.due||'بدون موعد'}</div><div class="muted">الإجمالي ${money(d.amount)} — المتبقي ${money(d.remaining)}</div></div><div class="actions"><button class="secondary" onclick="payDebt(${i})">سداد</button><button class="danger" onclick="delDebt(${i})">حذف</button></div></div>`
+).join(''):'<div class="empty">مفيش ديون أو أقساط مسجلة</div>';
+
+$('reportMonth').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+$('reportText').innerHTML=`<p>الدخل: <b class="green">${money(inc)}</b> — المصروفات: <b class="red">${money(exp)}</b> — الصافي: <b>${money(bal)}</b></p>`;
+}
+
+function txRows(arr){
+return arr.length?arr.map(t=>
+`<div class="item"><div><b>${esc(t.category)}</b><div class="muted">${t.date} ${t.note?'• '+esc(t.note):''}</div></div><div style="text-align:left"><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'} ${money(t.amount)}</b><div><button class="danger" style="padding:5px 9px;font-size:11px" onclick="delTx('${t.id}')">حذف</button></div></div></div>`
+).join(''):'<div class="empty">لا توجد حركات حتى الآن</div>';
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('txForm').onsubmit=e=>{
+e.preventDefault();
+let amount=Number($('txAmount').value);
+if(amount<=0)return;
+db.transactions.push({
+id:crypto.randomUUID(),
+type:$('txType').value,
+amount,
+category:$('txCategory').value,
+date:$('txDate').value,
+note:$('txNote').value
+});
+$('txForm').reset();
+$('txDate').value=today();
+save();
+};
+
+window.delTx=id=>{
+if(confirm('حذف الحركة؟')){
+db.transactions=db.transactions.filter(t=>t.id!==id);
+save();
+}
+};
+
+$('budgetForm').onsubmit=e=>{
+e.preventDefault();
+db.budget=Number($('budgetInput').value)||0;
+save();
+alert('تم حفظ الميزانية');
+};
+
+$('catBudgetForm').onsubmit=e=>{
+e.preventDefault();
+db.limits[$('limitCategory').value]=Number($('limitAmount').value);
+save();
+$('limitAmount').value='';
+};
+
 window.deleteLimit=c=>{delete db.limits[c];save()};
-$('debtForm').onsubmit=e=>{e.preventDefault();let amount=Number($('debtAmount').value),remaining=Number($('debtRemaining').value);if(amount<=0||remaining<0||remaining>amount){alert('راجع المبلغ والمتبقي');return}db.debts.push({type:$('debtType').value,name:$('debtName').value,amount,remaining,due:$('debtDue').value,note:$('debtNote').value});$('debtForm').reset();save()};
-window.delDebt=i=>{if(confirm('حذف هذا الدين؟')){db.debts.splice(i,1);save()}};
-window.payDebt=i=>{let d=db.debts[i],v=Number(prompt('اكتب مبلغ السداد بالجنيه',d.remaining));if(!v||v<=0)return;d.remaining=Math.max(0,d.remaining-v);save()};
-function drawChart(){let c=$('reportChart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let {inc,exp}=totals(),max=Math.max(inc,exp,1),base=185;ctx.fillStyle='#15803d';ctx.fillRect(170,base-inc/max*145,90,inc/max*145);ctx.fillStyle='#b91c1c';ctx.fillRect(380,base-exp/max*145,90,exp/max*145);ctx.fillStyle='#17251b';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('الدخل',215,212);ctx.fillText('المصروفات',425,212);ctx.font='16px sans-serif';ctx.fillText(money(inc),215,Math.max(18,base-inc/max*145-9));ctx.fillText(money(exp),425,Math.max(18,base-exp/max*145-9))}
-window.exportCSV=()=>{let rows=[['النوع','المبلغ','التصنيف','التاريخ','ملاحظة'],...db.transactions.map(t=>[t.type==='income'?'دخل':'مصروف',t.amount,t.category,t.date,t.note])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='masroofaty-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
-render();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+$('debtForm').onsubmit=e=>{
+e.preventDefault();
+let amount=Number($('debtAmount').value);
+let remaining=Number($('debtRemaining').value);
+if(amount<=0||remaining<0||remaining>amount){
+alert('راجع المبلغ والمتبقي');return;
+}
+db.debts.push({
+type:$('debtType').value,
+name:$('debtName').value,
+amount,
+remaining,
+due:$('debtDue').value,
+note:$('debtNote').value
+});
+$('debtForm').reset();
+save();
+};
+
+window.delDebt=i=>{
+if(confirm('حذف هذا الدين؟')){
+db.debts.splice(i,1);
+save();
+}
+};
+
+window.payDebt=i=>{
+let d=db.debts[i];
+let v=Number(prompt('اكتب مبلغ السداد بالجنيه',d.remaining));
+if(!v||v<=0)return;
+d.remaining=Math.max(0,d.remaining-v);
+save();
+};
+
+function drawChart(){
+let c=$('reportChart'),ctx=c.getContext('2d');
+ctx.clearRect(0,0,c.width,c.height);
+let {inc,exp}=totals(),max=Math.max(inc,exp,1),base=185;
+ctx.fillStyle='#15803d';
+ctx.fillRect(170,base-inc/max*145,90,inc/max*145);
+ctx.fillStyle='#b91c1c';
+ctx.fillRect(380,base-exp/max*145,90,exp/max*145);
+ctx.fillStyle='#17251b';
+ctx.font='20px sans-serif';
+ctx.textAlign='center';
+ctx.fillText('الدخل',215,212);
+ctx.fillText('المصروفات',425,212);
+ctx.font='16px sans-serif';
+ctx.fillText(money(inc),215,Math.max(18,base-inc/max*145-9));
+ctx.fillText(money(exp),425,Math.max(18,base-exp/max*145-9));
+}
+
+window.exportCSV=()=>{
+let rows=[['النوع','المبلغ','التصنيف','التاريخ','ملاحظة'],
+...db.transactions.map(t=>[t.type==='income'?'دخل':'مصروف',t.amount,t.category,t.date,t.note])];
+let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+a.download='masroofaty-transactions.csv';
+a.click();
+URL.revokeObjectURL(a.href);
+};
+
+render();
+
+/* تنظيف النسخة القديمة المخزنة في المتصفح */
+if('serviceWorker' in navigator){
+navigator.serviceWorker.getRegistrations().then(regs=>{
+regs.forEach(reg=>reg.unregister());
+});
+}
+if('caches' in window){
+caches.keys().then(keys=>{
+keys.forEach(k=>caches.delete(k));
+});
+}
 </script>
-</body></html>
+</body>
+</html>
